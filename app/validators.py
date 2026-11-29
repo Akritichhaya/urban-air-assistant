@@ -1,6 +1,8 @@
 """Strict input validation. Everything user-supplied passes through here."""
 import re
 
+from .models import Profile
+
 CITY_RE = re.compile(r"^[A-Za-z][A-Za-z .,'-]{1,59}$")
 CHOICES = {
     "commute": {"car", "two_wheeler", "bus", "metro", "walk_cycle", "wfh"},
@@ -27,13 +29,13 @@ def _int_in_range(value, name, lo, hi):
     return number
 
 
-def validate_profile(data) -> dict:
+def validate_profile(data: object) -> Profile:
     if not isinstance(data, dict):
         raise ValidationError("Send a JSON object.")
     city = str(data.get("city", "")).strip()
     if not CITY_RE.match(city):
         raise ValidationError("Enter a city name using letters only (2 to 60 characters).")
-    profile = {
+    profile: dict = {
         "city": city,
         "aqi": _int_in_range(data.get("aqi"), "AQI", 0, 500),
         "commute_km": _int_in_range(data.get("commute_km", 0), "Commute distance", 0, 200),
@@ -47,4 +49,4 @@ def validate_profile(data) -> dict:
     if not isinstance(household, list) or not set(household) <= HOUSEHOLD:
         raise ValidationError("Household options are not valid.")
     profile["household"] = sorted(set(household))
-    return profile
+    return profile  # type: ignore[return-value]

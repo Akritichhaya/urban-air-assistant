@@ -12,7 +12,7 @@ A GenAI-assisted web app that helps families and communities cope with severe wi
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 cp .env.example .env        # optional: add GEMINI_API_KEY
 python run.py               # http://127.0.0.1:5000
 pytest                      # run tests
@@ -28,3 +28,11 @@ pytest                      # run tests
 ## Limits
 
 AQI is entered by the user (no live data feed). Emission factors are approximate averages. This is general guidance, not medical advice.
+
+## Production notes
+
+- `gunicorn.conf.py` sets a small, memory-friendly worker and thread layout. Start command: `gunicorn "app:create_app()"`.
+- `requirements.txt` holds runtime packages only. `requirements-dev.txt` adds pytest and ruff.
+- Gemini client is created once, calls time out after 8 s, and identical requests are served from a small in-memory cache.
+- The rate limiter has bounded memory and reads the real client IP behind a proxy.
+- GitHub Actions (`.github/workflows/ci.yml`) runs ruff and pytest on every push.

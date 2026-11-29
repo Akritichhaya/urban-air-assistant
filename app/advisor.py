@@ -4,6 +4,8 @@ All numbers here are deterministic. The LLM (see llm.py) only rewrites the
 summary in friendly language, so impact figures are never invented by a model.
 """
 
+from .models import Action, Advice, Profile
+
 # CPCB (India) AQI bands: (upper bound, label)
 AQI_BANDS = [
     (50, "Good"),
@@ -27,12 +29,12 @@ def aqi_band(aqi: int) -> str:
     return AQI_BANDS[-1][1]
 
 
-def _action(priority, category, title, why, impact):
+def _action(priority: int, category: str, title: str, why: str, impact: str) -> Action:
     return {"priority": priority, "category": category, "title": title,
             "why": why, "impact": impact}
 
 
-def _commute_actions(p):
+def _commute_actions(p: Profile) -> list[Action]:
     mode, km = p["commute"], p["commute_km"]
     if mode not in ("car", "two_wheeler") or km <= 0:
         return []
@@ -44,7 +46,7 @@ def _commute_actions(p):
         "plus fewer fine particles on your own route.")]
 
 
-def _cooking_actions(p):
+def _cooking_actions(p: Profile) -> list[Action]:
     if p["cooking"] == "biomass":
         return [_action(
             1, "Home", "Move cooking from wood or dung cakes to LPG or induction",
@@ -58,7 +60,7 @@ def _cooking_actions(p):
     return []
 
 
-def _heating_actions(p):
+def _heating_actions(p: Profile) -> list[Action]:
     if p["heating"] == "wood_coal":
         return [_action(
             1, "Home", "Replace wood or coal heating with an electric heater or extra layers",
@@ -67,7 +69,7 @@ def _heating_actions(p):
     return []
 
 
-def _exercise_actions(p):
+def _exercise_actions(p: Profile) -> list[Action]:
     aqi, ex = p["aqi"], p["exercise"]
     if ex.startswith("outdoor") and aqi > 200:
         if aqi > 300:
@@ -81,8 +83,8 @@ def _exercise_actions(p):
     return []
 
 
-def _indoor_actions(p):
-    out = [_action(
+def _indoor_actions(p: Profile) -> list[Action]:
+    out: list[Action] = [_action(
         3, "Indoor air", "Wet-mop and damp-dust instead of sweeping; skip incense and candles",
         "Dry sweeping lifts settled dust back into the air, and smoke from incense adds particles.",
         "Low cost, and removes sources you control indoors.")]
@@ -98,8 +100,8 @@ def _indoor_actions(p):
     return out
 
 
-def _health_actions(p):
-    out = []
+def _health_actions(p: Profile) -> list[Action]:
+    out: list[Action] = []
     if p["aqi"] > 200:
         out.append(_action(
             2, "Health", "Wear a well-fitted N95 or FFP2 mask outdoors",
@@ -118,8 +120,8 @@ def _health_actions(p):
     return out
 
 
-def build_advice(p: dict) -> dict:
-    actions = []
+def build_advice(p: Profile) -> Advice:
+    actions: list[Action] = []
     for fn in (_commute_actions, _cooking_actions, _heating_actions,
                _exercise_actions, _indoor_actions, _health_actions):
         actions.extend(fn(p))
