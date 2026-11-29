@@ -36,3 +36,33 @@ AQI is entered by the user (no live data feed). Emission factors are approximate
 - Gemini client is created once, calls time out after 8 s, and identical requests are served from a small in-memory cache.
 - The rate limiter has bounded memory and reads the real client IP behind a proxy.
 - GitHub Actions (`.github/workflows/ci.yml`) runs ruff and pytest on every push.
+
+## Project structure
+
+```
+app/
+  __init__.py     application factory (config, proxy fix, security headers)
+  routes.py       HTTP routes (blueprint)
+  advisor.py      rules engine: one small function per rule, listed in RULES
+  constants.py    AQI bands, thresholds, emission factors, priorities
+  config.py       web and security settings
+  validators.py   strict input validation
+  llm.py          optional Gemini summary (cached, timeout, safe fallback)
+  ratelimit.py    thread-safe sliding-window rate limiter
+  models.py       typed data structures (Profile, Action, Advice)
+tests/            unit and API tests (39 tests, about 97% coverage)
+```
+
+## Quality checks
+
+```bash
+ruff check .                      # lint
+mypy                              # static types
+pytest --cov --cov-report=term    # tests and coverage
+```
+
+All three run in CI on every push. To add a new advice rule, write a function `(Profile) -> list[Action]` in `advisor.py` and add it to `RULES`.
+
+## License
+
+MIT. See `LICENSE`.

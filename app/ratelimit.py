@@ -13,6 +13,12 @@ class RateLimiter:
         self._hits: dict[str, deque[float]] = {}
         self._lock = threading.Lock()
 
+    @property
+    def tracked_clients(self) -> int:
+        """Number of clients currently remembered (useful for tests and monitoring)."""
+        with self._lock:
+            return len(self._hits)
+
     def allow(self, key: str) -> bool:
         """Record a hit for `key`; return False when it is over the limit."""
         now = self._clock()

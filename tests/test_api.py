@@ -24,7 +24,7 @@ def test_valid_request_uses_rules_fallback(client):
 
 
 def test_llm_summary_is_used_when_available(client, monkeypatch):
-    monkeypatch.setattr("app.personalise_summary", lambda p, a: "Friendly summary.")
+    monkeypatch.setattr("app.routes.personalise_summary", lambda p, a: "Friendly summary.")
     body = client.post("/api/advice", json=VALID).get_json()
     assert body["source"] == "gemini" and body["summary"] == "Friendly summary."
 

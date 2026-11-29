@@ -29,4 +29,4 @@ def test_memory_is_bounded():
         rl.allow(f"ip{i}")
     clock.now = 100
     rl.allow("new")
-    assert len(rl._hits) <= 2
+    assert rl.tracked_clients <= 2

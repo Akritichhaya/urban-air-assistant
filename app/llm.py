@@ -4,8 +4,12 @@ import os
 import threading
 from collections import OrderedDict
 from functools import lru_cache
+from typing import TYPE_CHECKING
 
 from .models import Advice, Profile
+
+if TYPE_CHECKING:
+    from google import genai
 
 log = logging.getLogger(__name__)
 
@@ -23,7 +27,7 @@ _cache_lock = threading.Lock()
 
 
 @lru_cache(maxsize=1)
-def _client(api_key: str):
+def _client(api_key: str) -> "genai.Client":
     """Build the Gemini client once and reuse it across requests."""
     from google import genai
     from google.genai import types
