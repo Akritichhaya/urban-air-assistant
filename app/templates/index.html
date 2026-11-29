@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Urban Air Quality Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <a class="skip" href="#form">Skip to the form</a>
+  <header>
+    <h1>Breathe easier this winter</h1>
+    <p>Tell us about your day. Get low-emission routines and indoor air fixes that fit your home, with the impact of each choice.</p>
+  </header>
+  <main>
+    <form id="form" novalidate aria-describedby="form-error">
+      <p id="form-error" class="error" role="alert" hidden></p>
+
+      <div class="row">
+        <label for="city">City</label>
+        <input id="city" name="city" type="text" autocomplete="address-level2" required maxlength="60" placeholder="e.g. Delhi">
+      </div>
+      <div class="row">
+        <label for="aqi">Today's AQI (0 to 500)</label>
+        <input id="aqi" name="aqi" type="number" inputmode="numeric" min="0" max="500" required aria-describedby="aqi-hint">
+        <small id="aqi-hint">Find it on your city's live air quality app or website.</small>
+      </div>
+
+      <fieldset>
+        <legend>Who lives with you?</legend>
+        <label class="check"><input type="checkbox" name="household" value="children"> Children</label>
+        <label class="check"><input type="checkbox" name="household" value="elderly"> Older adults</label>
+        <label class="check"><input type="checkbox" name="household" value="asthma"> Asthma or lung conditions</label>
+        <label class="check"><input type="checkbox" name="household" value="pets"> Pets</label>
+      </fieldset>
+
+      <div class="row">
+        <label for="commute">How do you commute?</label>
+        <select id="commute" name="commute">
+          <option value="car">Car</option>
+          <option value="two_wheeler">Two-wheeler</option>
+          <option value="bus">Bus</option>
+          <option value="metro">Metro</option>
+          <option value="walk_cycle">Walk or cycle</option>
+          <option value="wfh">I work from home</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="commute_km">One-way commute distance (km)</label>
+        <input id="commute_km" name="commute_km" type="number" inputmode="numeric" min="0" max="200" value="10">
+      </div>
+      <div class="row">
+        <label for="cooking">How do you cook?</label>
+        <select id="cooking" name="cooking">
+          <option value="lpg">LPG or gas</option>
+          <option value="induction">Induction or electric</option>
+          <option value="biomass">Wood or dung cakes</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="heating">How do you stay warm?</label>
+        <select id="heating" name="heating">
+          <option value="none">No heating</option>
+          <option value="electric">Electric heater</option>
+          <option value="wood_coal">Burning wood or coal</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="exercise">When do you exercise?</label>
+        <select id="exercise" name="exercise">
+          <option value="outdoor_morning">Outdoors in the morning</option>
+          <option value="outdoor_evening">Outdoors in the evening</option>
+          <option value="indoor">Indoors</option>
+          <option value="none">I don't</option>
+        </select>
+      </div>
+
+      <button type="submit" id="submit">Get my plan</button>
+    </form>
+
+    <section id="results" tabindex="-1" aria-live="polite" aria-labelledby="results-title" hidden>
+      <h2 id="results-title">Your plan</h2>
+      <p id="summary"></p>
+      <ol id="actions"></ol>
+      <p class="note">General guidance only, not medical advice. Impact figures are approximate.</p>
+    </section>
+  </main>
+</body>
+</html>

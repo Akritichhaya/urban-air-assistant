@@ -1,0 +1,30 @@
+:root {
+  --bg: #f3f5f6; --ink: #14232b; --muted: #4a5b64; --line: #b9c4ca;
+  --accent: #0b5f73; --accent-ink: #ffffff; --danger: #a4262c; --card: #ffffff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 1.0625rem/1.55 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+header, main { max-width: 42rem; margin: 0 auto; padding: 1.25rem; }
+h1 { font-size: 2rem; line-height: 1.15; margin: 1rem 0 .5rem; letter-spacing: -.01em; }
+header p { color: var(--muted); margin: 0; }
+form, #results { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; }
+#results { margin-top: 1.25rem; }
+.row { display: flex; flex-direction: column; gap: .3rem; margin-bottom: 1rem; }
+label { font-weight: 600; }
+.check { font-weight: 400; display: flex; gap: .5rem; align-items: center; min-height: 2.75rem; }
+fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 1rem; padding: .5rem 1rem; }
+legend { font-weight: 600; padding: 0 .25rem; }
+input[type=text], input[type=number], select { font: inherit; padding: .65rem .75rem; border: 1px solid #6b7c85; border-radius: 6px; background: #fff; color: var(--ink); min-height: 2.75rem; }
+input[type=checkbox] { width: 1.25rem; height: 1.25rem; }
+small { color: var(--muted); }
+button { font: inherit; font-weight: 600; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 6px; padding: .8rem 1.4rem; min-height: 2.75rem; cursor: pointer; }
+button:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 3px solid #ffb000; outline-offset: 2px; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem; z-index: 10; }
+.error { color: var(--danger); font-weight: 600; margin: 0 0 1rem; }
+#actions { padding-left: 1.25rem; } #actions li { margin-bottom: 1.1rem; }
+.tag { display: inline-block; font-size: .85rem; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 0 .55rem; margin-left: .4rem; }
+.impact { color: var(--muted); display: block; }
+.note { color: var(--muted); font-size: .9rem; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
